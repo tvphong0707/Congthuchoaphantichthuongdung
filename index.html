@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Toán Hóa Phân Tích - Công Thức Pha Chế Dung Dịch</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+
+        * {
+            font-family: 'Be Vietnam Pro', 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #fbcfe8 60%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(252, 231, 243, 0.6);
+            box-shadow: 0 8px 32px rgba(219, 39, 119, 0.08), 0 2px 8px rgba(219, 39, 119, 0.04);
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 40px rgba(219, 39, 119, 0.14), 0 4px 12px rgba(219, 39, 119, 0.06);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ec4899, #db2777, #be185d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.4);
+            transform: scale(1.05);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: rgba(236, 72, 153, 0.1);
+            transform: scale(1.02);
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.6), rgba(249, 168, 212, 0.3));
+            border-left: 4px solid #ec4899;
+            font-family: 'Cambria Math', 'Latin Modern Math', serif;
+        }
+
+        .input-field {
+            border: 2px solid #fbcfe8;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-field:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+            outline: none;
+        }
+
+        .btn-calc {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+        }
+
+        .btn-calc:hover {
+            background: linear-gradient(135deg, #db2777, #be185d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(219, 39, 119, 0.4);
+        }
+
+        .btn-calc:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #f9a8d4, #f472b6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            transform: translateY(-1px);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border: 2px solid #f9a8d4;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 30%, #be185d 60%, #9d174d 100%);
+        }
+
+        .floating-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .nav-pill {
+            scroll-snap-align: start;
+        }
+
+        .nav-container {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-container::-webkit-scrollbar-track {
+            background: #fce7f3;
+            border-radius: 10px;
+        }
+
+        .nav-container::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 10px;
+        }
+
+        .info-badge {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border: 1px solid #fbcfe8;
+        }
+
+        select.input-field {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ec4899' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        .step-indicator {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f9a8d4;
+            color: #9d174d;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: help;
+            position: relative;
+        }
+
+        .unit-select {
+            min-width: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero-gradient relative overflow-hidden">
+        <div class="floating-bubble" style="width:80px;height:80px;top:10%;left:5%;animation-delay:0s;"></div>
+        <div class="floating-bubble" style="width:50px;height:50px;top:60%;left:15%;animation-delay:1s;"></div>
+        <div class="floating-bubble" style="width:120px;height:120px;top:20%;right:10%;animation-delay:2s;"></div>
+        <div class="floating-bubble" style="width:40px;height:40px;top:70%;right:20%;animation-delay:0.5s;"></div>
+        <div class="floating-bubble" style="width:60px;height:60px;top:40%;left:50%;animation-delay:3s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 md:py-16 text-center">
+            <div class="mb-4">
+                <span class="text-5xl">🧪</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold text-white mb-3 tracking-tight">
+                Hóa Phân Tích
+            </h1>
+            <p class="text-pink-100 text-lg md:text-xl font-light mb-2">
+                Nhóm Công Thức Pha Chế Dung Dịch & Nồng Độ
+            </p>
+            <p class="text-pink-200 text-sm md:text-base font-light max-w-2xl mx-auto">
+                Công cụ tính toán nhanh các nồng độ: C%, C<sub>M</sub>, C<sub>N</sub>, pha loãng dung dịch và nồng độ vết
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <span class="bg-white/20 text-white text-xs px-4 py-1.5 rounded-full backdrop-blur-sm">⚖️ Nồng độ %</span>
+                <span class="bg-white/20 text-white text-xs px-4 py-1.5 rounded-full backdrop-blur-sm">🔬 Nồng độ Mol</span>
+                <span class="bg-white/20 text-white text-xs px-4 py-1.5 rounded-full backdrop-blur-sm">🧫 Nồng độ Đương lượng</span>
+                <span class="bg-white/20 text-white text-xs px-4 py-1.5 rounded-full backdrop-blur-sm">💧 Pha loãng</span>
+                <span class="bg-white/20 text-white text-xs px-4 py-1.5 rounded-full backdrop-blur-sm">⚡ Nồng độ vết</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-pink-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="nav-container flex overflow-x-auto gap-2 py-3 no-scrollbar">
+                <button onclick="switchTab('cpercent')" id="tab-cpercent" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50 active">
+                    ⚖️ Nồng độ C%
+                </button>
+                <button onclick="switchTab('cmol')" id="tab-cmol" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50">
+                    🔬 Nồng độ Mol
+                </button>
+                <button onclick="switchTab('ceq')" id="tab-ceq" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50">
+                    🧫 Nồng độ Đương lượng
+                </button>
+                <button onclick="switchTab('relation')" id="tab-relation" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50">
+                    🔗 C% ↔ C<sub>M</sub>
+                </button>
+                <button onclick="switchTab('dilution')" id="tab-dilution" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50">
+                    💧 Pha Loãng
+                </button>
+                <button onclick="switchTab('trace')" id="tab-trace" class="tab-btn nav-pill flex-shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50">
+                    ⚡ Nồng Độ Vết
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- ===================== PANEL 1: NỒNG ĐỘ C% ===================== -->
+        <div id="panel-cpercent" class="section-panel active fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">⚖️</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Nồng Độ Phần Trăm Khối Lượng</h2>
+                        <p class="text-pink-500 text-sm">Mass Percentage Concentration (C%)</p>
+                    </div>
+                </div>
+
+                <!-- Công thức -->
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-1">
+                        <p>C% = (m<sub>ct</sub> / m<sub>dd</sub>) × 100%</p>
+                        <p class="text-base font-medium text-pink-600">m<sub>dd</sub> = m<sub>ct</sub> + m<sub>dm</sub></p>
+                    </div>
+                    <div class="mt-3 text-sm text-pink-600 space-y-1">
+                        <p>• m<sub>ct</sub>: khối lượng chất tan (g)</p>
+                        <p>• m<sub>dd</sub>: khối lượng dung dịch (g)</p>
+                        <p>• m<sub>dm</sub>: khối lượng dung môi (g)</p>
+                    </div>
+                </div>
+
+                <!-- Bài toán mẫu -->
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Bài toán mẫu:</p>
+                    <p class="text-pink-600 text-sm">Hòa tan 5g NaCl vào 45g nước. Tính nồng độ C%?</p>
+                    <p class="text-pink-800 text-sm mt-1 font-medium">→ C% = 5/(5+45) × 100 = 10%</p>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white/60 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <span class="step-indicator">1</span> Nhập dữ liệu
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng chất tan m<sub>ct</sub> (g)
+                            </label>
+                            <input type="number" id="cp-mct" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 5" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng dung dịch m<sub>dd</sub> (g)
+                            </label>
+                            <input type="number" id="cp-mdd" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 50" step="any">
+                        </div>
+                    </div>
+                    <p class="text-xs text-pink-400 mb-4">* Hoặc nhập khối lượng dung môi thay cho m<sub>dd</sub>:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng dung môi m<sub>dm</sub> (g) <span class="text-pink-400">(tùy chọn)</span>
+                            </label>
+                            <input type="number" id="cp-mdm" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 45" step="any">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcCPercent()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Tính toán
+                        </button>
+                        <button onclick="resetForm('cp')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="cp-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả:</h4>
+                        <div id="cp-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== PANEL 2: NỒNG ĐỘ MOL ===================== -->
+        <div id="panel-cmol" class="section-panel fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">🔬</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Nồng Độ Mol</h2>
+                        <p class="text-pink-500 text-sm">Molar Concentration (C<sub>M</sub>)</p>
+                    </div>
+                </div>
+
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-1">
+                        <p>C<sub>M</sub> = n / V<sub>L</sub></p>
+                        <p>n = m / M</p>
+                        <p class="text-base font-medium text-pink-600">⟹ C<sub>M</sub> = m / (M × V<sub>L</sub>)</p>
+                    </div>
+                    <div class="mt-3 text-sm text-pink-600 space-y-1">
+                        <p>• n: số mol chất tan (mol)</p>
+                        <p>• m: khối lượng chất tan (g)</p>
+                        <p>• M: khối lượng mol (g/mol)</p>
+                        <p>• V<sub>L</sub>: thể tích dung dịch (lít)</p>
+                        <p>• Đơn vị: mol/L</p>
+                    </div>
+                </div>
+
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Bài toán mẫu:</p>
+                    <p class="text-pink-600 text-sm">Hòa tan 5.85g NaCl (M=58.5) vào nước được 500mL dung dịch.</p>
+                    <p class="text-pink-800 text-sm mt-1 font-medium">→ C<sub>M</sub> = 5.85 / (58.5 × 0.5) = 0.2 mol/L</p>
+                </div>
+
+                <div class="bg-white/60 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <span class="step-indicator">1</span> Nhập dữ liệu
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng chất tan m (g)
+                            </label>
+                            <input type="number" id="cm-m" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 5.85" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng mol M (g/mol)
+                            </label>
+                            <input type="number" id="cm-M" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 58.5" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Thể tích dung dịch V
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" id="cm-v" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="500" step="any">
+                                <select id="cm-vunit" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                    <option value="mL">mL</option>
+                                    <option value="L">L</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcCMol()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Tính toán
+                        </button>
+                        <button onclick="resetForm('cm')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="cm-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả:</h4>
+                        <div id="cm-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== PANEL 3: NỒNG ĐỘ ĐƯƠNG LƯỢNG ===================== -->
+        <div id="panel-ceq" class="section-panel fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">🧫</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Nồng Độ Đương Lượng</h2>
+                        <p class="text-pink-500 text-sm">Normal Concentration (C<sub>N</sub>)</p>
+                    </div>
+                </div>
+
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-1">
+                        <p>C<sub>N</sub> = n<sub>eq</sub> / V<sub>L</sub></p>
+                        <p>n<sub>eq</sub> = m / M<sub>eq</sub></p>
+                        <p>M<sub>eq</sub> = M / f</p>
+                        <p class="text-base font-medium text-pink-600">⟹ C<sub>N</sub> = (m × f) / (M × V<sub>L</sub>)</p>
+                    </div>
+                    <div class="mt-3 text-sm text-pink-600 space-y-1">
+                        <p>• n<sub>eq</sub>: số mol đương lượng (eq)</p>
+                        <p>• M<sub>eq</sub>: khối lượng đương lượng (g/eq)</p>
+                        <p>• f: số đương lượng (hóa trị = số electron trao đổi)</p>
+                        <p>• Đơn vị: N hoặc eq/L</p>
+                        <p>• Mối liên hệ: C<sub>N</sub> = C<sub>M</sub> × f</p>
+                    </div>
+                </div>
+
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Bài toán mẫu:</p>
+                    <p class="text-pink-600 text-sm">Hòa tan 4.9g H<sub>2</sub>SO<sub>4</sub> (M=98, f=2) vào nước được 250mL dung dịch.</p>
+                    <p class="text-pink-800 text-sm mt-1 font-medium">→ C<sub>N</sub> = (4.9 × 2) / (98 × 0.25) = 0.4 N</p>
+                </div>
+
+                <div class="bg-white/60 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <span class="step-indicator">1</span> Nhập dữ liệu
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng chất tan m (g)
+                            </label>
+                            <input type="number" id="ceq-m" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 4.9" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Khối lượng mol M (g/mol)
+                            </label>
+                            <input type="number" id="ceq-M" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 98" step="any">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Số đương lượng f <span class="tooltip-icon" title="Hóa trị / số H+ / số OH- / số electron">?</span>
+                            </label>
+                            <input type="number" id="ceq-f" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 2" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">
+                                Thể tích dung dịch V
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" id="ceq-v" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="250" step="any">
+                                <select id="ceq-vunit" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                    <option value="mL">mL</option>
+                                    <option value="L">L</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <div class="info-badge rounded-lg p-3 w-full">
+                                <p class="text-xs text-pink-600"><strong>Gợi ý f:</strong></p>
+                                <p class="text-xs text-pink-500">HCl→1, H₂SO₄→2, H₃PO₄→3</p>
+                                <p class="text-xs text-pink-500">NaOH→1, Ca(OH)₂→2</p>
+                                <p class="text-xs text-pink-500">KMnO₄→5 (MnO₄⁻→Mn²⁺)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcCEq()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Tính toán
+                        </button>
+                        <button onclick="resetForm('ceq')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="ceq-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả:</h4>
+                        <div id="ceq-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== PANEL 4: MỐI LIÊN HỆ C% va CM ===================== -->
+        <div id="panel-relation" class="section-panel fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">🔗</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Mối Liên Hệ C% và C<sub>M</sub></h2>
+                        <p class="text-pink-500 text-sm">Relationship between Mass % and Molar Concentration</p>
+                    </div>
+                </div>
+
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức chuyển đổi:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-2">
+                        <p>C<sub>M</sub> = (C% × ρ × 10) / M</p>
+                        <p class="text-base font-medium text-pink-600">⟺ C% = (C<sub>M</sub> × M) / (ρ × 10)</p>
+                    </div>
+                    <div class="mt-3 text-sm text-pink-600 space-y-1">
+                        <p>• C%: nồng độ phần trăm khối lượng (%)</p>
+                        <p>• C<sub>M</sub>: nồng độ mol (mol/L)</p>
+                        <p>• ρ: khối lượng riêng của dung dịch (g/mL)</p>
+                        <p>• M: khối lượng mol chất tan (g/mol)</p>
+                    </div>
+                </div>
+
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Ví dụ:</p>
+                    <p class="text-pink-600 text-sm">Dung dịch H₂SO₄ 98% có ρ = 1.84 g/mL, M = 98 g/mol.</p>
+                    <p class="text-pink-800 text-sm mt-1 font-medium">→ C<sub>M</sub> = (98 × 1.84 × 10) / 98 = 18.4 mol/L</p>
+                </div>
+
+                <div class="bg-white/60 rounded-xl p-5">
+                    <!-- MODE SELECT -->
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="setRelationMode('toCM')" id="rel-mode-toCM" class="tab-btn active flex-1 px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50 text-center">
+                            C% → C<sub>M</sub>
+                        </button>
+                        <button onclick="setRelationMode('toCP')" id="rel-mode-toCP" class="tab-btn flex-1 px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50 text-center">
+                            C<sub>M</sub> → C%
+                        </button>
+                    </div>
+
+                    <div id="rel-input-toCM">
+                        <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                            <span class="step-indicator">1</span> Tính C<sub>M</sub> từ C%
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C% (%)</label>
+                                <input type="number" id="rel-cp" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 98" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">ρ (g/mL)</label>
+                                <input type="number" id="rel-rho" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 1.84" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">M (g/mol)</label>
+                                <input type="number" id="rel-M1" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 98" step="any">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="rel-input-toCP" class="hidden">
+                        <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                            <span class="step-indicator">1</span> Tính C% từ C<sub>M</sub>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C<sub>M</sub> (mol/L)</label>
+                                <input type="number" id="rel-cm" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 18.4" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">ρ (g/mL)</label>
+                                <input type="number" id="rel-rho2" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 1.84" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">M (g/mol)</label>
+                                <input type="number" id="rel-M2" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 98" step="any">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcRelation()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Tính toán
+                        </button>
+                        <button onclick="resetForm('rel')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="rel-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả:</h4>
+                        <div id="rel-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== PANEL 5: PHA LOÃNG ===================== -->
+        <div id="panel-dilution" class="section-panel fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">💧</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Công Thức Pha Loãng Dung Dịch</h2>
+                        <p class="text-pink-500 text-sm">Solution Dilution Formula</p>
+                    </div>
+                </div>
+
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức cơ bản:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-2">
+                        <p>C₁ × V₁ = C₂ × V₂</p>
+                    </div>
+                    <div class="mt-3 text-sm text-pink-600 space-y-1">
+                        <p>• C₁, V₁: nồng độ và thể tích dung dịch ban đầu</p>
+                        <p>• C₂, V₂: nồng độ và thể tích dung dịch sau pha loãng</p>
+                        <p>• Áp dụng được cho mọi loại nồng độ (C%, C<sub>M</sub>, C<sub>N</sub>)</p>
+                    </div>
+                    <div class="mt-3 p-3 bg-pink-100/50 rounded-lg">
+                        <p class="text-pink-700 font-semibold text-sm mb-1">📌 Công thức pha theo khối lượng:</p>
+                        <p class="text-center text-lg font-bold text-pink-900">m₁ × C₁% = m₂ × C₂%</p>
+                    </div>
+                </div>
+
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Bài toán mẫu:</p>
+                    <p class="text-pink-600 text-sm">Cần lấy bao nhiêu mL dung dịch HCl 2M để pha thành 500mL dung dịch 0.1M?</p>
+                    <p class="text-pink-800 text-sm mt-1 font-medium">→ V₁ = (0.1 × 500) / 2 = 25 mL</p>
+                </div>
+
+                <div class="bg-white/60 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <span class="step-indicator">1</span> Chọn đại lượng cần tính
+                    </h3>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button onclick="setDilutionMode('v1')" id="dil-mode-v1" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50">Tính V₁</button>
+                        <button onclick="setDilutionMode('c1')" id="dil-mode-c1" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50">Tính C₁</button>
+                        <button onclick="setDilutionMode('v2')" id="dil-mode-v2" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50">Tính V₂</button>
+                        <button onclick="setDilutionMode('c2')" id="dil-mode-c2" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-pink-700 bg-pink-50">Tính C₂</button>
+                    </div>
+
+                    <div id="dil-input-v1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₁ (nồng độ ban đầu)</label>
+                                <input type="number" id="dil-c1-v1" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="2" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₂ (nồng độ cần pha)</label>
+                                <input type="number" id="dil-c2-v1" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="0.1" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₂</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v2-v1" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="500" step="any">
+                                    <select id="dil-v2unit-v1" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dil-input-c1" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₁</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v1-c1" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="25" step="any">
+                                    <select id="dil-v1unit-c1" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₂</label>
+                                <input type="number" id="dil-c2-c1" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="0.1" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₂</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v2-c1" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="500" step="any">
+                                    <select id="dil-v2unit-c1" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dil-input-v2" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₁</label>
+                                <input type="number" id="dil-c1-v2" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="2" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₁</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v1-v2" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="25" step="any">
+                                    <select id="dil-v1unit-v2" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₂</label>
+                                <input type="number" id="dil-c2-v2" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="0.1" step="any">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dil-input-c2" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">C₁</label>
+                                <input type="number" id="dil-c1-c2" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="2" step="any">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₁</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v1-c2" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="25" step="any">
+                                    <select id="dil-v1unit-c2" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-700 mb-1.5">V₂</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="dil-v2-c2" class="input-field flex-1 px-4 py-2.5 rounded-xl text-pink-800" placeholder="500" step="any">
+                                    <select id="dil-v2unit-c2" class="input-field unit-select px-3 py-2.5 rounded-xl text-pink-800">
+                                        <option value="mL">mL</option>
+                                        <option value="L">L</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcDilution()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Tính toán
+                        </button>
+                        <button onclick="resetForm('dil')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="dil-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả:</h4>
+                        <div id="dil-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== PANEL 6: NỒNG ĐỘ VẾT ===================== -->
+        <div id="panel-trace" class="section-panel fade-in">
+            <div class="glass-card rounded-2xl p-6 md:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl shadow-lg">⚡</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-pink-800">Nồng Độ Vết</h2>
+                        <p class="text-pink-500 text-sm">Trace Concentration (ppm, ppb, ppt)</p>
+                    </div>
+                </div>
+
+                <div class="formula-box rounded-xl p-5 mb-6">
+                    <p class="text-pink-700 font-semibold mb-2">📐 Công thức:</p>
+                    <div class="text-center text-lg md:text-xl text-pink-900 font-bold space-y-1">
+                        <p>ppm = mg/L = μg/mL = mg/kg</p>
+                        <p>ppb = μg/L = ng/mL = μg/kg</p>
+                        <p>ppt = ng/L = pg/mL = ng/kg</p>
+                    </div>
+                    <div class="mt-4 text-sm text-pink-600 space-y-1">
+                        <p>• <strong>ppm</strong> (parts per million): 1 phần trên 1 triệu → 10⁻⁴ %</p>
+                        <p>• <strong>ppb</strong> (parts per billion): 1 phần trên 1 tỷ → 10⁻⁷ %</p>
+                        <p>• <strong>ppt</strong> (parts per trillion): 1 phần trên 1 nghìn tỷ → 10⁻¹⁰ %</p>
+                    </div>
+                    <div class="mt-3 p-3 bg-pink-100/50 rounded-lg">
+                        <p class="text-pink-700 font-semibold text-sm mb-1">📌 Quan hệ chuyển đổi:</p>
+                        <p class="text-center font-bold text-pink-900">
+                            1 ppm = 1000 ppb = 1,000,000 ppt
+                        </p>
+                        <p class="text-center font-bold text-pink-900 mt-1">
+                            C% = ppm / 10⁴ = ppb / 10⁷
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-badge rounded-xl p-4 mb-6">
+                    <p class="text-pink-700 font-semibold mb-1">💡 Ví dụ:</p>
+                    <p class="text-pink-600 text-sm">Nồng độ Pb trong nước là 0.015 mg/L = 0.015 ppm = 15 ppb</p>
+                </div>
+
+                <div class="bg-white/60 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <span class="step-indicator">1</span> Chuyển đổi nồng độ vết
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">Giá trị</label>
+                            <input type="number" id="trace-val" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800" placeholder="Ví dụ: 15" step="any">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-700 mb-1.5">Đơn vị gốc</label>
+                            <select id="trace-unit" class="input-field w-full px-4 py-2.5 rounded-xl text-pink-800">
+                                <option value="ppm">ppm (mg/L)</option>
+                                <option value="ppb">ppb (μg/L)</option>
+                                <option value="ppt">ppt (ng/L)</option>
+                                <option value="percent">% (C%)</option>
+                                <option value="mgL">mg/L</option>
+                                <option value="ugL">μg/L</option>
+                                <option value="ngL">ng/L</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mb-5">
+                        <button onclick="calcTrace()" class="btn-calc px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🧮 Chuyển đổi
+                        </button>
+                        <button onclick="resetForm('trace')" class="btn-reset px-6 py-2.5 rounded-xl text-white font-semibold">
+                            🔄 Xóa
+                        </button>
+                    </div>
+
+                    <div id="trace-result" class="result-box rounded-xl p-5 hidden">
+                        <h4 class="font-bold text-pink-700 mb-2">📊 Kết quả chuyển đổi:</h4>
+                        <div id="trace-result-content" class="text-pink-800 space-y-2"></div>
+                    </div>
+
+                    <!-- Bảng quy đổi nhanh -->
+                    <div class="mt-6">
+                        <h3 class="text-lg font-bold text-pink-700 mb-3 flex items-center gap-2">
+                            📋 Bảng quy đổi nhanh
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-gradient-to-r from-pink-400 to-pink-500 text-white">
+                                        <th class="px-3 py-2.5 rounded-tl-lg">Đơn vị</th>
+                                        <th class="px-3 py-2.5">ppm</th>
+                                        <th class="px-3 py-2.5">ppb</th>
+                                        <th class="px-3 py-2.5">ppt</th>
+                                        <th class="px-3 py-2.5 rounded-tr-lg">%</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-pink-50/80">
+                                        <td class="px-3 py-2 font-semibold text-pink-700">1 ppm</td>
+                                        <td class="px-3 py-2 text-center">1</td>
+                                        <td class="px-3 py-2 text-center">1,000</td>
+                                        <td class="px-3 py-2 text-center">1,000,000</td>
+                                        <td class="px-3 py-2 text-center">1×10⁻⁴</td>
+                                    </tr>
+                                    <tr class="bg-white/60">
+                                        <td class="px-3 py-2 font-semibold text-pink-700">1 ppb</td>
+                                        <td class="px-3 py-2 text-center">0.001</td>
+                                        <td class="px-3 py-2 text-center">1</td>
+                                        <td class="px-3 py-2 text-center">1,000</td>
+                                        <td class="px-3 py-2 text-center">1×10⁻⁷</td>
+                                    </tr>
+                                    <tr class="bg-pink-50/80">
+                                        <td class="px-3 py-2 font-semibold text-pink-700">1 ppt</td>
+                                        <td class="px-3 py-2 text-center">10⁻⁶</td>
+                                        <td class="px-3 py-2 text-center">0.001</td>
+                                        <td class="px-3 py-2 text-center">1</td>
+                                        <td class="px-3 py-2 text-center">10⁻¹⁰</td>
+                                    </tr>
+                                    <tr class="bg-white/60">
+                                        <td class="px-3 py-2 font-semibold text-pink-700">1%</td>
+                                        <td class="px-3 py-2 text-center">10,000</td>
+                                        <td class="px-3 py-2 text-center">10⁷</td>
+                                        <td class="px-3 py-2 text-center">10¹⁰</td>
+                                        <td class="px-3 py-2 text-center">1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gradient-to-r from-pink-800 via-pink-700 to-pink-800 text-pink-100 py-8 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2">🧪 Công Cụ Tính Toán Hóa Phân Tích</p>
+            <p class="text-sm text-pink-300 mb-3">Nhóm công thức pha chế dung dịch và nồng độ</p>
+            <div class="flex flex-wrap justify-center gap-4 text-xs text-pink-400">
+                <span>Nồng độ C%</span>
+                <span>•</span>
+                <span>Nồng độ Mol</span>
+                <span>•</span>
+                <span>Nồng độ Đương lượng</span>
+                <span>•</span>
+                <span>Chuyển đổi C% ↔ C<sub>M</sub></span>
+                <span>•</span>
+                <span>Pha loãng</span>
+                <span>•</span>
+                <span>Nồng độ vết</span>
+            </div>
+            <p class="text-xs text-pink-500 mt-4">© 2025 - Thiết kế phục vụ học tập Hóa Phân Tích</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ===================== TAB SWITCHING =====================
+        function switchTab(tabName) {
+            // Deactivate all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.closest('nav')) btn.classList.remove('active');
+            });
+            // Hide all panels
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+
+            // Activate selected
+            const tabBtn = document.getElementById('tab-' + tabName);
+            const panel = document.getElementById('panel-' + tabName);
+            if (tabBtn) tabBtn.classList.add('active');
+            if (panel) panel.classList.add('active');
+        }
+
+        // ===================== RESET FORM =====================
+        function resetForm(prefix) {
+            const map = {
+                'cp': ['cp-mct', 'cp-mdd', 'cp-mdm'],
+                'cm': ['cm-m', 'cm-M', 'cm-v'],
+                'ceq': ['ceq-m', 'ceq-M', 'ceq-f', 'ceq-v'],
+                'rel': ['rel-cp', 'rel-rho', 'rel-M1', 'rel-cm', 'rel-rho2', 'rel-M2'],
+                'dil': ['dil-c1-v1', 'dil-c2-v1', 'dil-v2-v1',
+                         'dil-v1-c1', 'dil-c2-c1', 'dil-v2-c1',
+                         'dil-c1-v2', 'dil-v1-v2', 'dil-c2-v2',
+                         'dil-c1-c2', 'dil-v1-c2', 'dil-v2-c2'],
+                'trace': ['trace-val']
+            };
+            if (map[prefix]) {
+                map[prefix].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            }
+            const resultEl = document.getElementById(prefix + '-result');
+            if (resultEl) {
+                // Handle both 'rel-result' and 'relation' naming
+            }
+            ['cp-result', 'cm-result', 'ceq-result', 'rel-result', 'dil-result', 'trace-result'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && id.startsWith(prefix === 'rel' ? 'rel' : prefix === 'dil' ? 'dil' : prefix === 'trace' ? 'trace' : 'xxx')) {
+                    el.classList.add('hidden');
+                }
+            });
+            // Simple approach: just hide all results for matching prefix
+            const resultIds = {
+                'cp': 'cp-result',
+                'cm': 'cm-result',
+                'ceq': 'ceq-result',
+                'rel': 'rel-result',
+                'dil': 'dil-result',
+                'trace': 'trace-result'
+            };
+            if (resultIds[prefix]) {
+                document.getElementById(resultIds[prefix]).classList.add('hidden');
+            }
+        }
+
+        // ===================== FORMAT NUMBER =====================
+        function fmt(num, decimals = 6) {
+            if (Math.abs(num) < 0.000001 && num !== 0) {
+                return num.toExponential(4);
+            }
+            // Remove trailing zeros
+            let s = parseFloat(num.toFixed(decimals)).toString();
+            return s;
+        }
+
+        function showResult(id, html) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            document.getElementById(id + '-content').innerHTML = html;
+        }
+
+        // ===================== 1. C% CALCULATOR =====================
+        function calcCPercent() {
+            const mct = parseFloat(document.getElementById('cp-mct').value);
+            let mdd = parseFloat(document.getElementById('cp-mdd').value);
+            const mdm = parseFloat(document.getElementById('cp-mdm').value);
+
+            if (isNaN(mct)) {
+                alert('Vui lòng nhập khối lượng chất tan m_ct!');
+                return;
+            }
+
+            if (isNaN(mdd) && isNaN(mdm)) {
+                alert('Vui lòng nhập m_dd hoặc m_dm!');
+                return;
+            }
+
+            if (isNaN(mdd) && !isNaN(mdm)) {
+                mdd = mct + mdm;
+            }
+
+            if (mdd <= 0) {
+                alert('Khối lượng dung dịch phải lớn hơn 0!');
+                return;
+            }
+            if (mct > mdd) {
+                alert('Khối lượng chất tan không thể lớn hơn khối lượng dung dịch!');
+                return;
+            }
+
+            const cPercent = (mct / mdd) * 100;
+
+            let html = `
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="step-indicator text-xs">✓</span>
+                        <span class="font-semibold">Nồng độ C% = <span class="text-2xl text-pink-600">${fmt(cPercent, 4)}%</span></span>
+                    </div>
+                    <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                        <p><strong>Chi tiết tính toán:</strong></p>
+                        <p>• m_ct = ${fmt(mct)} g</p>
+                        <p>• m_dd = ${fmt(mdd)} g${!isNaN(mdm) ? ' (= ' + fmt(mct) + ' + ' + fmt(mdm) + ')' : ''}</p>
+                        <p>• C% = (${fmt(mct)} / ${fmt(mdd)}) × 100 = <strong>${fmt(cPercent, 4)}%</strong></p>
+                    </div>
+                </div>
+            `;
+            showResult('cp-result', html);
+        }
+
+        // ===================== 2. CM CALCULATOR =====================
+        function calcCMol() {
+            const m = parseFloat(document.getElementById('cm-m').value);
+            const M = parseFloat(document.getElementById('cm-M').value);
+            const v = parseFloat(document.getElementById('cm-v').value);
+            const vunit = document.getElementById('cm-vunit').value;
+
+            if (isNaN(m) || isNaN(M) || isNaN(v)) {
+                alert('Vui lòng nhập đầy đủ m, M và V!');
+                return;
+            }
+            if (M <= 0 || v <= 0) {
+                alert('M và V phải lớn hơn 0!');
+                return;
+            }
+
+            const vL = vunit === 'mL' ? v / 1000 : v;
+            const n = m / M;
+            const cM = n / vL;
+
+            let html = `
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="step-indicator text-xs">✓</span>
+                        <span class="font-semibold">Nồng độ C<sub>M</sub> = <span class="text-2xl text-pink-600">${fmt(cM, 4)} mol/L</span></span>
+                    </div>
+                    <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                        <p><strong>Chi tiết tính toán:</strong></p>
+                        <p>• m = ${fmt(m)} g</p>
+                        <p>• M = ${fmt(M)} g/mol</p>
+                        <p>• n = m / M = ${fmt(m)} / ${fmt(M)} = <strong>${fmt(n, 4)} mol</strong></p>
+                        <p>• V = ${fmt(v)} ${vunit} = ${fmt(vL, 4)} L</p>
+                        <p>• C<sub>M</sub> = n / V = ${fmt(n, 4)} / ${fmt(vL, 4)} = <strong>${fmt(cM, 4)} mol/L</strong></p>
+                    </div>
+                </div>
+            `;
+            showResult('cm-result', html);
+        }
+
+        // ===================== 3. CEQ CALCULATOR =====================
+        function calcCEq() {
+            const m = parseFloat(document.getElementById('ceq-m').value);
+            const M = parseFloat(document.getElementById('ceq-M').value);
+            const f = parseFloat(document.getElementById('ceq-f').value);
+            const v = parseFloat(document.getElementById('ceq-v').value);
+            const vunit = document.getElementById('ceq-vunit').value;
+
+            if (isNaN(m) || isNaN(M) || isNaN(f) || isNaN(v)) {
+                alert('Vui lòng nhập đầy đủ m, M, f và V!');
+                return;
+            }
+            if (M <= 0 || f <= 0 || v <= 0) {
+                alert('M, f và V phải lớn hơn 0!');
+                return;
+            }
+
+            const vL = vunit === 'mL' ? v / 1000 : v;
+            const Meq = M / f;
+            const neq = m / Meq;
+            const cN = neq / vL;
+            const cM = (m / M) / vL;
+
+            let html = `
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="step-indicator text-xs">✓</span>
+                        <span class="font-semibold">Nồng độ C<sub>N</sub> = <span class="text-2xl text-pink-600">${fmt(cN, 4)} N (eq/L)</span></span>
+                    </div>
+                    <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                        <p><strong>Chi tiết tính toán:</strong></p>
+                        <p>• m = ${fmt(m)} g</p>
+                        <p>• M = ${fmt(M)} g/mol</p>
+                        <p>• f = ${fmt(f)}</p>
+                        <p>• M_eq = M / f = ${fmt(M)} / ${fmt(f)} = <strong>${fmt(Meq, 4)} g/eq</strong></p>
+                        <p>• n_eq = m / M_eq = ${fmt(m)} / ${fmt(Meq, 4)} = <strong>${fmt(neq, 4)} eq</strong></p>
+                        <p>• V = ${fmt(v)} ${vunit} = ${fmt(vL, 4)} L</p>
+                        <p>• C<sub>N</sub> = n_eq / V = ${fmt(neq, 4)} / ${fmt(vL, 4)} = <strong>${fmt(cN, 4)} N</strong></p>
+                        <p class="mt-2 pt-2 border-t border-pink-200">🔗 So sánh: C<sub>M</sub> = ${fmt(cM, 4)} mol/L → C<sub>N</sub> = C<sub>M</sub> × f = ${fmt(cM, 4)} × ${fmt(f)} = ${fmt(cN, 4)} N ✓</p>
+                    </div>
+                </div>
+            `;
+            showResult('ceq-result', html);
+        }
+
+        // ===================== 4. RELATION C% ↔ CM =====================
+        let relMode = 'toCM';
+
+        function setRelationMode(mode) {
+            relMode = mode;
+            document.getElementById('rel-mode-toCM').classList.toggle('active', mode === 'toCM');
+            document.getElementById('rel-mode-toCP').classList.toggle('active', mode === 'toCP');
+            document.getElementById('rel-input-toCM').classList.toggle('hidden', mode !== 'toCM');
+            document.getElementById('rel-input-toCP').classList.toggle('hidden', mode !== 'toCP');
+            document.getElementById('rel-result').classList.add('hidden');
+        }
+
+        function calcRelation() {
+            if (relMode === 'toCM') {
+                const cp = parseFloat(document.getElementById('rel-cp').value);
+                const rho = parseFloat(document.getElementById('rel-rho').value);
+                const M = parseFloat(document.getElementById('rel-M1').value);
+
+                if (isNaN(cp) || isNaN(rho) || isNaN(M)) {
+                    alert('Vui lòng nhập đầy đủ C%, ρ và M!');
+                    return;
+                }
+                if (rho <= 0 || M <= 0) {
+                    alert('ρ và M phải lớn hơn 0!');
+                    return;
+                }
+
+                const cM = (cp * rho * 10) / M;
+
+                let html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">C<sub>M</sub> = <span class="text-2xl text-pink-600">${fmt(cM, 4)} mol/L</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>Công thức: C<sub>M</sub> = (C% × ρ × 10) / M</strong></p>
+                            <p>• C% = ${fmt(cp)} %</p>
+                            <p>• ρ = ${fmt(rho)} g/mL</p>
+                            <p>• M = ${fmt(M)} g/mol</p>
+                            <p>• C<sub>M</sub> = (${fmt(cp)} × ${fmt(rho)} × 10) / ${fmt(M)} = <strong>${fmt(cM, 4)} mol/L</strong></p>
+                        </div>
+                    </div>
+                `;
+                showResult('rel-result', html);
+            } else {
+                const cm = parseFloat(document.getElementById('rel-cm').value);
+                const rho = parseFloat(document.getElementById('rel-rho2').value);
+                const M = parseFloat(document.getElementById('rel-M2').value);
+
+                if (isNaN(cm) || isNaN(rho) || isNaN(M)) {
+                    alert('Vui lòng nhập đầy đủ CM, ρ và M!');
+                    return;
+                }
+                if (rho <= 0 || M <= 0) {
+                    alert('ρ và M phải lớn hơn 0!');
+                    return;
+                }
+
+                const cp = (cm * M) / (rho * 10);
+
+                let html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">C% = <span class="text-2xl text-pink-600">${fmt(cp, 4)} %</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>Công thức: C% = (C<sub>M</sub> × M) / (ρ × 10)</strong></p>
+                            <p>• C<sub>M</sub> = ${fmt(cm)} mol/L</p>
+                            <p>• ρ = ${fmt(rho)} g/mL</p>
+                            <p>• M = ${fmt(M)} g/mol</p>
+                            <p>• C% = (${fmt(cm)} × ${fmt(M)}) / (${fmt(rho)} × 10) = <strong>${fmt(cp, 4)} %</strong></p>
+                        </div>
+                    </div>
+                `;
+                showResult('rel-result', html);
+            }
+        }
+
+        // ===================== 5. DILUTION =====================
+        let dilMode = 'v1';
+
+        function setDilutionMode(mode) {
+            dilMode = mode;
+            ['v1', 'c1', 'v2', 'c2'].forEach(m => {
+                document.getElementById('dil-mode-' + m).classList.toggle('active', m === mode);
+                document.getElementById('dil-input-' + m).classList.toggle('hidden', m !== mode);
+            });
+            document.getElementById('dil-result').classList.add('hidden');
+        }
+
+        function getVol(inputId, unitId) {
+            const v = parseFloat(document.getElementById(inputId).value);
+            const unit = document.getElementById(unitId).value;
+            if (isNaN(v)) return NaN;
+            return unit === 'mL' ? v / 1000 : v;
+        }
+
+        function calcDilution() {
+            let result = 0;
+            let html = '';
+
+            if (dilMode === 'v1') {
+                const c1 = parseFloat(document.getElementById('dil-c1-v1').value);
+                const c2 = parseFloat(document.getElementById('dil-c2-v1').value);
+                const v2 = getVol('dil-v2-v1', 'dil-v2unit-v1');
+
+                if (isNaN(c1) || isNaN(c2) || isNaN(v2)) {
+                    alert('Nhập đầy đủ C₁, C₂ và V₂!');
+                    return;
+                }
+                if (c1 <= 0 || c2 <= 0) { alert('Nồng độ phải > 0!'); return; }
+                if (c2 > c1) { alert('C₂ phải ≤ C₁ (pha loãng thì nồng độ giảm)!'); return; }
+
+                const v1 = (c2 * v2) / c1;
+                const v1mL = v1 * 1000;
+                const waterAdded = v2 - v1;
+
+                html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">V₁ = <span class="text-2xl text-pink-600">${fmt(v1, 4)} L (${fmt(v1mL, 2)} mL)</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>C₁V₁ = C₂V₂ → V₁ = (C₂ × V₂) / C₁</strong></p>
+                            <p>• C₁ = ${fmt(c1)}, C₂ = ${fmt(c2)}</p>
+                            <p>• V₂ = ${fmt(v2, 4)} L</p>
+                            <p>• V₁ = (${fmt(c2)} × ${fmt(v2, 4)}) / ${fmt(c1)} = <strong>${fmt(v1, 4)} L</strong></p>
+                            <p class="mt-2 pt-2 border-t border-pink-200">💧 Thể tích nước cần thêm: V_nước = V₂ − V₁ = ${fmt(waterAdded, 4)} L (${fmt(waterAdded * 1000, 2)} mL)</p>
+                        </div>
+                    </div>
+                `;
+            } else if (dilMode === 'c1') {
+                const v1 = getVol('dil-v1-c1', 'dil-v1unit-c1');
+                const c2 = parseFloat(document.getElementById('dil-c2-c1').value);
+                const v2 = getVol('dil-v2-c1', 'dil-v2unit-c1');
+
+                if (isNaN(v1) || isNaN(c2) || isNaN(v2)) {
+                    alert('Nhập đầy đủ V₁, C₂ và V₂!');
+                    return;
+                }
+
+                const c1 = (c2 * v2) / v1;
+
+                html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">C₁ = <span class="text-2xl text-pink-600">${fmt(c1, 4)}</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>C₁ = (C₂ × V₂) / V₁</strong></p>
+                            <p>• V₁ = ${fmt(v1, 4)} L, C₂ = ${fmt(c2)}, V₂ = ${fmt(v2, 4)} L</p>
+                            <p>• C₁ = (${fmt(c2)} × ${fmt(v2, 4)}) / ${fmt(v1, 4)} = <strong>${fmt(c1, 4)}</strong></p>
+                        </div>
+                    </div>
+                `;
+            } else if (dilMode === 'v2') {
+                const c1 = parseFloat(document.getElementById('dil-c1-v2').value);
+                const v1 = getVol('dil-v1-v2', 'dil-v1unit-v2');
+                const c2 = parseFloat(document.getElementById('dil-c2-v2').value);
+
+                if (isNaN(c1) || isNaN(v1) || isNaN(c2)) {
+                    alert('Nhập đầy đủ C₁, V₁ và C₂!');
+                    return;
+                }
+                if (c2 <= 0 || c1 <= 0) { alert('Nồng độ phải > 0!'); return; }
+                if (c2 > c1) { alert('C₂ phải ≤ C₁ (pha loãng)!'); return; }
+
+                const v2 = (c1 * v1) / c2;
+                const waterAdded = v2 - v1;
+
+                html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">V₂ = <span class="text-2xl text-pink-600">${fmt(v2, 4)} L (${fmt(v2 * 1000, 2)} mL)</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>V₂ = (C₁ × V₁) / C₂</strong></p>
+                            <p>• C₁ = ${fmt(c1)}, V₁ = ${fmt(v1, 4)} L, C₂ = ${fmt(c2)}</p>
+                            <p>• V₂ = (${fmt(c1)} × ${fmt(v1, 4)}) / ${fmt(c2)} = <strong>${fmt(v2, 4)} L</strong></p>
+                            <p class="mt-2 pt-2 border-t border-pink-200">💧 Nước cần thêm: ${fmt(waterAdded, 4)} L (${fmt(waterAdded * 1000, 2)} mL)</p>
+                        </div>
+                    </div>
+                `;
+            } else if (dilMode === 'c2') {
+                const c1 = parseFloat(document.getElementById('dil-c1-c2').value);
+                const v1 = getVol('dil-v1-c2', 'dil-v1unit-c2');
+                const v2 = getVol('dil-v2-c2', 'dil-v2unit-c2');
+
+                if (isNaN(c1) || isNaN(v1) || isNaN(v2)) {
+                    alert('Nhập đầy đủ C₁, V₁ và V₂!');
+                    return;
+                }
+
+                const c2 = (c1 * v1) / v2;
+
+                html = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="step-indicator text-xs">✓</span>
+                            <span class="font-semibold">C₂ = <span class="text-2xl text-pink-600">${fmt(c2, 4)}</span></span>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-sm space-y-1">
+                            <p><strong>C₂ = (C₁ × V₁) / V₂</strong></p>
+                            <p>• C₁ = ${fmt(c1)}, V₁ = ${fmt(v1, 4)} L, V₂ = ${fmt(v2, 4)} L</p>
+                            <p>• C₂ = (${fmt(c1)} × ${fmt(v1, 4)}) / ${fmt(v2, 4)} = <strong>${fmt(c2, 4)}</strong></p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            showResult('dil-result', html);
+        }
+
+        // ===================== 6. TRACE CONCENTRATION =====================
+        function calcTrace() {
+            const val = parseFloat(document.getElementById('trace-val').value);
+            const unit = document.getElementById('trace-unit').value;
+
+            if (isNaN(val)) {
+                alert('Vui lòng nhập giá trị!');
+                return;
+            }
+
+            // Convert to ppm first
+            let ppm;
+            switch (unit) {
+                case 'ppm': ppm = val; break;
+                case 'ppb': ppm = val / 1000; break;
+                case 'ppt': ppm = val / 1000000; break;
+                case 'percent': ppm = val * 10000; break;
+                case 'mgL': ppm = val; break;
+                case 'ugL': ppm = val / 1000; break;
+                case 'ngL': ppm = val / 1000000; break;
+                default: ppm = val;
+            }
+
+            const ppb = ppm * 1000;
+            const ppt = ppm * 1000000;
+            const percent = ppm / 10000;
+            const mgL = ppm;
+            const ugL = ppb;
+            const ngL = ppt;
+
+            let html = `
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="step-indicator text-xs">✓</span>
+                        <span class="font-semibold">Kết quả chuyển đổi từ ${fmt(val)} ${unit}:</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-white/50 rounded-lg p-3 text-center border-2 ${unit === 'ppm' || unit === 'mgL' ? 'border-pink-400 bg-pink-50' : 'border-pink-100'}">
+                            <p class="text-xs text-pink-500 font-semibold">ppm (mg/L)</p>
+                            <p class="text-xl font-bold text-pink-700">${fmt(mgL, 6)}</p>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-center border-2 ${unit === 'ppb' || unit === 'ugL' ? 'border-pink-400 bg-pink-50' : 'border-pink-100'}">
+                            <p class="text-xs text-pink-500 font-semibold">ppb (μg/L)</p>
+                            <p class="text-xl font-bold text-pink-700">${fmt(ugL, 6)}</p>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-center border-2 ${unit === 'ppt' || unit === 'ngL' ? 'border-pink-400 bg-pink-50' : 'border-pink-100'}">
+                            <p class="text-xs text-pink-500 font-semibold">ppt (ng/L)</p>
+                            <p class="text-xl font-bold text-pink-700">${fmt(ngL, 6)}</p>
+                        </div>
+                        <div class="bg-white/50 rounded-lg p-3 text-center border-2 ${unit === 'percent' ? 'border-pink-400 bg-pink-50' : 'border-pink-100'}">
+                            <p class="text-xs text-pink-500 font-semibold">% (C%)</p>
+                            <p class="text-xl font-bold text-pink-700">${fmt(percent, 10)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            showResult('trace-result', html);
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const activePanel = document.querySelector('.section-panel.active');
+                if (activePanel) {
+                    const btn = activePanel.querySelector('.btn-calc');
+                    if (btn) btn.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
